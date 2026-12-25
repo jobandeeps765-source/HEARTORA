@@ -67,8 +67,8 @@ export default function Landing() {
           </motion.div>
 
           <motion.div initial={{opacity:0, scale:0.96}} animate={{opacity:1, scale:1}} transition={{duration:0.9, delay:0.15}} className="relative h-[520px] sm:h-[620px]">
-            <div className="absolute inset-0 rounded-[2rem] border border-borderc bg-gradient-to-b from-surface/40 to-transparent backdrop-blur-sm overflow-hidden">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(217,35,69,0.28),transparent_45%),radial-gradient(circle_at_60%_60%,rgba(135,61,173,0.25),transparent_45%)]" />
+            <div className="absolute inset-0 rounded-[2rem] border border-borderc bg-transparent overflow-hidden">
+              <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_35%,rgba(217,35,69,0.22),transparent_45%),radial-gradient(circle_at_60%_60%,rgba(135,61,173,0.18),transparent_45%)]" />
               <svg className="absolute bottom-0 left-0 w-full h-32 opacity-60" viewBox="0 0 1200 120" preserveAspectRatio="none">
                 <path className="ecg-line" d="M0,60 L200,60 L230,60 L250,20 L270,100 L290,40 L310,60 L500,60 L530,60 L550,20 L570,100 L590,40 L610,60 L800,60 L830,60 L850,20 L870,100 L890,40 L910,60 L1200,60" fill="none" stroke="#D92345" strokeWidth="2.5" />
                 <path d="M0,60 L200,60 L230,60 L250,20 L270,100 L290,40 L310,60 L500,60 L530,60 L550,20 L570,100 L590,40 L610,60 L800,60 L830,60 L850,20 L870,100 L890,40 L910,60 L1200,60" fill="none" stroke="#FF526F" strokeWidth="1" opacity="0.3" />

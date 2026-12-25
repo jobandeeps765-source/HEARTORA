@@ -26,8 +26,7 @@ export default function HeartScene() {
       }}
       onMouseLeave={() => { pointer.current = {x:0,y:0} }}
     >
-      <Canvas camera={{ position: [0, 0.2, 4.2], fov: 42 }} dpr={[1, 1.8]} gl={{ antialias: true, alpha: true }}>
-        <color attach="background" args={['transparent']} />
+      <Canvas camera={{ position: [0, 0.2, 4.2], fov: 42 }} dpr={[1, 1.8]} gl={{ antialias: true, alpha: true, premultipliedAlpha: false }} style={{ background: 'transparent' }} onCreated={({ gl }) => { gl.setClearColor(0x000000, 0) }}>
         <ambientLight intensity={0.45} color="#ffd6de" />
         <directionalLight position={[4, 5, 4]} intensity={2.2} color="#ff8fa1" />
         <directionalLight position={[-4, 2, -3]} intensity={1.2} color="#873DAD" />
