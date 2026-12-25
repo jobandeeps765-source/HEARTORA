@@ -6,7 +6,7 @@ import * as THREE from 'three'
 
 export default function HeartModel({ pointer }: { pointer: React.MutableRefObject<{x:number;y:number}> }) {
   const group = useRef<THREE.Group>(null)
-  const { scene } = useGLTF('/models/anatomical-heart.glb')
+  const { scene } = useGLTF(`${import.meta.env.BASE_URL}models/anatomical-heart.glb`)
   const clone = useMemo(() => {
     const c = scene.clone(true)
     const box = new THREE.Box3().setFromObject(c)
@@ -45,4 +45,4 @@ export default function HeartModel({ pointer }: { pointer: React.MutableRefObjec
   )
 }
 
-useGLTF.preload('/models/anatomical-heart.glb')
+useGLTF.preload(`${import.meta.env.BASE_URL}models/anatomical-heart.glb`)

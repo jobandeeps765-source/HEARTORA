@@ -3,17 +3,18 @@ import axios from 'axios'
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000/api'
 export const api = axios.create({ baseURL: API_BASE, timeout: 8000 })
 
+const BASE = import.meta.env.BASE_URL || '/';
 async function withFallback<T>(fn: () => Promise<T>, path: string): Promise<T> {
   try { return await fn() } catch (e) {
     // static demo fallback (for deployed frontend without backend)
     const map: any = {
-      '/health': '/demo-health.json',
-      '/dashboard': '/demo-dashboard.json',
-      '/models': '/demo-models.json',
-      '/analytics': '/demo-analytics.json',
-      '/schema': '/demo-schema.json',
-      '/dataset': '/demo-dataset.json',
-      '/profile': '/demo-profile.json',
+      '/health': `${BASE}demo-health.json`,
+      '/dashboard': `${BASE}demo-dashboard.json`,
+      '/models': `${BASE}demo-models.json`,
+      '/analytics': `${BASE}demo-analytics.json`,
+      '/schema': `${BASE}demo-schema.json`,
+      '/dataset': `${BASE}demo-dataset.json`,
+      '/profile': `${BASE}demo-profile.json`,
     }
     const fallback = map[path]
     if (fallback) {
@@ -43,6 +44,6 @@ export const postPredict = async (payload: any) => {
 export const reportUrl = (name: string) => {
   const base = (import.meta.env.VITE_API_URL || '').replace(/\/api$/, '')
   // if no explicit API configured (deployed demo), serve from public/reports
-  if (!import.meta.env.VITE_API_URL) return `/reports/${name}`
+  if (!import.meta.env.VITE_API_URL) return `${import.meta.env.BASE_URL}reports/${name}`
   return `${base}/reports/${name}`
 }
