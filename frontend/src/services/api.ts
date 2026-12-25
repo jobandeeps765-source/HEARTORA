@@ -32,13 +32,60 @@ export const getAnalytics = () => withFallback(() => api.get('/analytics').then(
 export const getSchema = () => withFallback(() => api.get('/schema').then(r => r.data), '/schema')
 export const getDataset = (params: any) => withFallback(() => api.get('/dataset', { params }).then(r => r.data), '/dataset')
 export const getProfile = () => withFallback(() => api.get('/profile').then(r => r.data), '/profile')
+let _model: any = null;
+async function loadModel() {
+  if (_model) return _model;
+  const r = await fetch(`${import.meta.env.BASE_URL}model-export.json`);
+  if (!r.ok) throw new Error('Model export not found');
+  _model = await r.json();
+  return _model;
+}
+
+function sigmoid(z: number) { return 1 / (1 + Math.exp(-z)); }
+
+export async function predictLocal(payload: any) {
+  const m = await loadModel();
+  const values: number[] = [];
+  // numeric: scale then append
+  m.numeric_cols.forEach((c: string, i: number) => {
+    const v = Number(payload[c] ?? 0);
+    const mean = m.scaler_mean[i] ?? 0;
+    const scale = m.scaler_scale[i] || 1;
+    values.push((v - mean) / scale);
+  });
+  // categorical: one-hot in saved order
+  m.categorical_cols.forEach((c: string) => {
+    const val = String(payload[c] ?? '');
+    // categories inferred from feature names like Col_Value
+    // build mapping by scanning feature names for this col
+    const prefix = c + '_';
+    const cats = m.cat_feature_names.filter((n: string) => n.startsWith(prefix)).map((n: string) => n.slice(prefix.length));
+    cats.forEach((cat: string) => values.push(val === cat ? 1 : 0));
+  });
+  let z = m.intercept;
+  for (let i = 0; i < m.coef.length; i++) z += (m.coef[i] || 0) * (values[i] || 0);
+  const prob = sigmoid(z);
+  const pred = prob >= 0.5 ? 1 : 0;
+  const risk = prob < 0.33 ? 'Low' : prob < 0.66 ? 'Moderate' : 'High';
+  return {
+    prediction: pred,
+    prediction_label: pred ? 'Readmitted within 30 days' : 'Not readmitted within 30 days',
+    probability: Number(prob.toFixed(4)),
+    risk_level: risk,
+    model_name: `${m.model_name} (in-browser)`,
+    timestamp: new Date().toISOString(),
+    disclaimer: 'HEARTORA is an educational research prototype. This output is not a medical diagnosis.'
+  };
+}
+
 export const postPredict = async (payload: any) => {
   try { return await api.post('/predict', payload).then(r => r.data) } catch (e) {
-    // demo fallback: simple heuristic explanation when backend unavailable
-    // use schema-based score approximation? No fake result; return informative error.
-    const err: any = new Error('Live prediction API is not reachable. Run the HEARTORA backend locally (see README) for real model predictions.')
-    err.code = 'DEMO_MODE'
-    throw err
+    try { return await predictLocal(payload); }
+    catch (_) {
+      const err: any = new Error('Prediction unavailable. Run the HEARTORA backend locally (see README).');
+      err.code = 'DEMO_MODE';
+      throw err;
+    }
   }
 }
 export const reportUrl = (name: string) => {

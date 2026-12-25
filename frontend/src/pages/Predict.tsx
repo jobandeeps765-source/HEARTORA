@@ -67,27 +67,7 @@ export default function Predict() {
       setResult(res)
     } catch (err: any) {
       const msg = err?.response?.data?.detail || err?.message || 'Prediction failed'
-      if (String(msg).includes('not reachable') || err?.code === 'DEMO_MODE') {
-        // Transparent demo fallback (no fake ML inference): compute a simple illustrative score from key risk factors.
-        const age = Number(payload.Age||0), prev = Number(payload.Previous_Hospital_Admissions||0), prevHF=Number(payload.Previous_HF_Admissions||0)
-        const ef = Number(payload.Ejection_Fraction||50), bnp = Number(payload.BNP||0), cr = Number(payload.Creatinine||1)
-        const nyha = Number(payload.NYHA_Class||1), ckd = Number(payload.Chronic_Kidney_Disease||0), dm = Number(payload.Diabetes||0)
-        let score = 0.12 + age*0.002 + prev*0.03 + prevHF*0.04 + Math.max(0,(50-ef))*0.006 + Math.min(bnp,2000)*0.00015 + Math.max(0,cr-1)*0.03 + nyha*0.04 + ckd*0.08 + dm*0.05
-        score = Math.max(0.03, Math.min(0.97, score))
-        const pred = score >= 0.5 ? 1 : 0
-        setResult({
-          prediction: pred,
-          prediction_label: pred ? 'Readmitted within 30 days (demo estimate)' : 'Not readmitted within 30 days (demo estimate)',
-          probability: Number(score.toFixed(4)),
-          risk_level: score < 0.33 ? 'Low' : score < 0.66 ? 'Moderate' : 'High',
-          model_name: 'Demo estimate (backend unavailable)',
-          timestamp: new Date().toISOString(),
-          disclaimer: 'Demo estimate only (live ML API unavailable). For real trained-model prediction, run the HEARTORA backend.'
-        })
-        setError('Live ML API unavailable ? showing a transparent demo estimate (not a trained-model prediction).')
-      } else {
-        setError(msg)
-      }
+      setError(msg)
     } finally { setLoading(false) }
   }
 
