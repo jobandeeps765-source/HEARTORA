@@ -58,12 +58,11 @@ export default function Predict() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true); setError(''); setResult(null)
+    const payload: any = { ...form }
+    schema.forEach(f => {
+      if (f.type === 'numeric') payload[f.name] = Number(payload[f.name])
+    })
     try {
-      // coerce numbers
-      const payload: any = { ...form }
-      schema.forEach(f => {
-        if (f.type === 'numeric') payload[f.name] = Number(payload[f.name])
-      })
       const res = await postPredict(payload)
       setResult(res)
     } catch (err: any) {
