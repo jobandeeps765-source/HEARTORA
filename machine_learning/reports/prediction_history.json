@@ -1,0 +1,46 @@
+[
+  {
+    "input": {
+      "Age": 68,
+      "Gender": "Male",
+      "BMI": 27.780840276962607,
+      "Smoking_Status": "No",
+      "Alcohol_Consumption": "No",
+      "Exercise_Frequency": 1,
+      "Hypertension": 0,
+      "Diabetes": 0,
+      "Chronic_Kidney_Disease": 0,
+      "Coronary_Artery_Disease": 0,
+      "Previous_Stroke": 0,
+      "Atrial_Fibrillation": 0,
+      "Previous_HF_Admissions": 0,
+      "Previous_Hospital_Admissions": 1,
+      "Heart_Failure_Type": "HFrEF",
+      "NYHA_Class": 2,
+      "Ejection_Fraction": 38.6972343431942,
+      "Systolic_BP": 124.57011487354231,
+      "Diastolic_BP": 77.9597655880166,
+      "Heart_Rate": 83.7916484658628,
+      "Oxygen_Saturation": 94.27265091930549,
+      "Creatinine": 1.1500875406634952,
+      "Sodium": 138.46273959715796,
+      "Potassium": 4.301733259245482,
+      "Hemoglobin": 12.201073476629805,
+      "Blood_Glucose": 115.99996818852705,
+      "BNP": 142.84700509019962,
+      "Beta_Blocker": 1,
+      "ACE_ARB": 1,
+      "Diuretic": 1,
+      "SGLT2_Inhibitor": 0
+    },
+    "result": {
+      "prediction": 0,
+      "prediction_label": "Not readmitted within 30 days",
+      "probability": 0.0767,
+      "risk_level": "Low",
+      "model_name": "Logistic Regression (tuned)",
+      "timestamp": "2026-12-25T06:42:08.998563+00:00",
+      "disclaimer": "HEARTORA is an educational research prototype. This output is not a medical diagnosis."
+    }
+  }
+]

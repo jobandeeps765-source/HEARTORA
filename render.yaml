@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: heartora-api
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: HEARTORA_ALLOWED_ORIGINS
+        value: https://your-frontend.vercel.app
+      - key: HEARTORA_ENV
+        value: production

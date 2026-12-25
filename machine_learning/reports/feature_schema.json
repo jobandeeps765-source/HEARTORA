@@ -1,0 +1,251 @@
+[
+  {
+    "name": "Age",
+    "type": "numeric",
+    "min": 30.0,
+    "max": 95.0,
+    "mean": 67.39641666666667,
+    "median": 68.0
+  },
+  {
+    "name": "Gender",
+    "type": "categorical",
+    "options": [
+      "Female",
+      "Male"
+    ]
+  },
+  {
+    "name": "BMI",
+    "type": "numeric",
+    "min": 16.0,
+    "max": 45.97556606774469,
+    "mean": 27.790902876579235,
+    "median": 27.780840276962607
+  },
+  {
+    "name": "Smoking_Status",
+    "type": "categorical",
+    "options": [
+      "No",
+      "Yes"
+    ]
+  },
+  {
+    "name": "Alcohol_Consumption",
+    "type": "categorical",
+    "options": [
+      "No",
+      "Yes"
+    ]
+  },
+  {
+    "name": "Exercise_Frequency",
+    "type": "numeric",
+    "min": 0.0,
+    "max": 4.0,
+    "mean": 1.0185833333333334,
+    "median": 1.0
+  },
+  {
+    "name": "Hypertension",
+    "type": "numeric",
+    "min": 0.0,
+    "max": 1.0,
+    "mean": 0.41241666666666665,
+    "median": 0.0
+  },
+  {
+    "name": "Diabetes",
+    "type": "numeric",
+    "min": 0.0,
+    "max": 1.0,
+    "mean": 0.2966666666666667,
+    "median": 0.0
+  },
+  {
+    "name": "Chronic_Kidney_Disease",
+    "type": "numeric",
+    "min": 0.0,
+    "max": 1.0,
+    "mean": 0.268,
+    "median": 0.0
+  },
+  {
+    "name": "Coronary_Artery_Disease",
+    "type": "numeric",
+    "min": 0.0,
+    "max": 1.0,
+    "mean": 0.4015,
+    "median": 0.0
+  },
+  {
+    "name": "Previous_Stroke",
+    "type": "numeric",
+    "min": 0.0,
+    "max": 1.0,
+    "mean": 0.18308333333333332,
+    "median": 0.0
+  },
+  {
+    "name": "Atrial_Fibrillation",
+    "type": "numeric",
+    "min": 0.0,
+    "max": 1.0,
+    "mean": 0.2773333333333333,
+    "median": 0.0
+  },
+  {
+    "name": "Previous_HF_Admissions",
+    "type": "numeric",
+    "min": 0.0,
+    "max": 7.0,
+    "mean": 0.6310833333333333,
+    "median": 0.0
+  },
+  {
+    "name": "Previous_Hospital_Admissions",
+    "type": "numeric",
+    "min": 0.0,
+    "max": 9.0,
+    "mean": 1.6940833333333334,
+    "median": 1.0
+  },
+  {
+    "name": "Heart_Failure_Type",
+    "type": "categorical",
+    "options": [
+      "HFmrEF",
+      "HFpEF",
+      "HFrEF"
+    ]
+  },
+  {
+    "name": "NYHA_Class",
+    "type": "numeric",
+    "min": 1.0,
+    "max": 4.0,
+    "mean": 2.2736666666666667,
+    "median": 2.0
+  },
+  {
+    "name": "Ejection_Fraction",
+    "type": "numeric",
+    "min": 10.0,
+    "max": 71.87476734441327,
+    "mean": 38.64483624580568,
+    "median": 38.6972343431942
+  },
+  {
+    "name": "Systolic_BP",
+    "type": "numeric",
+    "min": 85.0,
+    "max": 194.85583692977625,
+    "mean": 124.71184093368963,
+    "median": 124.57011487354231
+  },
+  {
+    "name": "Diastolic_BP",
+    "type": "numeric",
+    "min": 50.0,
+    "max": 120.0,
+    "mean": 77.98371994657188,
+    "median": 77.9597655880166
+  },
+  {
+    "name": "Heart_Rate",
+    "type": "numeric",
+    "min": 50.0,
+    "max": 132.0419530842437,
+    "mean": 83.8213995036257,
+    "median": 83.7916484658628
+  },
+  {
+    "name": "Oxygen_Saturation",
+    "type": "numeric",
+    "min": 84.50204406555869,
+    "max": 100.0,
+    "mean": 94.2600861555045,
+    "median": 94.27265091930549
+  },
+  {
+    "name": "Creatinine",
+    "type": "numeric",
+    "min": 0.5,
+    "max": 8.0,
+    "mean": 1.88180474908686,
+    "median": 1.1500875406634952
+  },
+  {
+    "name": "Sodium",
+    "type": "numeric",
+    "min": 124.37399666393912,
+    "max": 150.0,
+    "mean": 138.45771933323277,
+    "median": 138.46273959715796
+  },
+  {
+    "name": "Potassium",
+    "type": "numeric",
+    "min": 2.8,
+    "max": 6.418538095346686,
+    "mean": 4.308370121646791,
+    "median": 4.301733259245482
+  },
+  {
+    "name": "Hemoglobin",
+    "type": "numeric",
+    "min": 7.0,
+    "max": 18.0,
+    "mean": 12.177486505303733,
+    "median": 12.201073476629805
+  },
+  {
+    "name": "Blood_Glucose",
+    "type": "numeric",
+    "min": 70.0,
+    "max": 258.52409000888287,
+    "mean": 118.07788975324661,
+    "median": 115.99996818852705
+  },
+  {
+    "name": "BNP",
+    "type": "numeric",
+    "min": 50.0,
+    "max": 4097.436155392024,
+    "mean": 204.93613391497203,
+    "median": 142.84700509019962
+  },
+  {
+    "name": "Beta_Blocker",
+    "type": "numeric",
+    "min": 0.0,
+    "max": 1.0,
+    "mean": 0.8041666666666667,
+    "median": 1.0
+  },
+  {
+    "name": "ACE_ARB",
+    "type": "numeric",
+    "min": 0.0,
+    "max": 1.0,
+    "mean": 0.762,
+    "median": 1.0
+  },
+  {
+    "name": "Diuretic",
+    "type": "numeric",
+    "min": 0.0,
+    "max": 1.0,
+    "mean": 0.5766666666666667,
+    "median": 1.0
+  },
+  {
+    "name": "SGLT2_Inhibitor",
+    "type": "numeric",
+    "min": 0.0,
+    "max": 1.0,
+    "mean": 0.395,
+    "median": 0.0
+  }
+]
