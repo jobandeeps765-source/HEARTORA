@@ -62,7 +62,7 @@ export default function Dashboard() {
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(130,116,133,0.2)" />
                 <XAxis dataKey="name" tick={{fill:'#B8AAB8', fontSize:12}} axisLine={{stroke:'rgba(130,116,133,0.2)'}} />
                 <YAxis tick={{fill:'#B8AAB8', fontSize:12}} axisLine={{stroke:'rgba(130,116,133,0.2)'}} domain={[0,100]} />
-                <Tooltip contentStyle={{background:'#19101D', border:'1px solid rgba(217,35,69,0.25)', borderRadius:12, color:'#F8F3F5'}} />
+                <Tooltip contentStyle={{background:'#19101D', border:'1px solid rgba(217,35,69,0.25)', borderRadius:12, color:'#F8F3F5'}} itemStyle={{color:'#F8F3F5'}} labelStyle={{color:'#F8F3F5'}} />
                 <Legend />
                 <Bar dataKey="Accuracy" fill="#873DAD" radius={[4,4,0,0]} />
                 <Bar dataKey="Recall" fill="#D92345" radius={[4,4,0,0]} />
@@ -82,7 +82,7 @@ export default function Dashboard() {
                 <Pie data={targetData} dataKey="value" nameKey="name" innerRadius={65} outerRadius={95} paddingAngle={4}>
                   {targetData.map((_, i) => <Cell key={i} fill={COLORS[i]} />)}
                 </Pie>
-                <Tooltip contentStyle={{background:'#19101D', border:'1px solid rgba(217,35,69,0.25)', borderRadius:12, color:'#F8F3F5'}} />
+                <Tooltip contentStyle={{background:'#19101D', border:'1px solid rgba(217,35,69,0.25)', borderRadius:12, color:'#F8F3F5'}} itemStyle={{color:'#F8F3F5'}} labelStyle={{color:'#F8F3F5'}} />
               </PieChart>
             </ResponsiveContainer>
           </div>
@@ -107,7 +107,7 @@ export default function Dashboard() {
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(130,116,133,0.15)" />
                 <XAxis type="number" tick={{fill:'#B8AAB8', fontSize:12}} />
                 <YAxis type="category" dataKey="name" tick={{fill:'#B8AAB8', fontSize:12}} width={60} />
-                <Tooltip contentStyle={{background:'#19101D', border:'1px solid rgba(217,35,69,0.25)', borderRadius:12, color:'#F8F3F5'}} />
+                <Tooltip contentStyle={{background:'#19101D', border:'1px solid rgba(217,35,69,0.25)', borderRadius:12, color:'#F8F3F5'}} itemStyle={{color:'#F8F3F5'}} labelStyle={{color:'#F8F3F5'}} />
                 <Bar dataKey="value" fill="#D92345" radius={[0,6,6,0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -122,7 +122,7 @@ export default function Dashboard() {
                 <Pie data={genderData} dataKey="value" nameKey="name" outerRadius={95} paddingAngle={3} label={({name, percent}) => `${name} ${(percent*100).toFixed(0)}%`}>
                   {genderData.map((_, i) => <Cell key={i} fill={['#873DAD','#FF9B71'][i]} />)}
                 </Pie>
-                <Tooltip contentStyle={{background:'#19101D', border:'1px solid rgba(217,35,69,0.25)', borderRadius:12, color:'#F8F3F5'}} />
+                <Tooltip contentStyle={{background:'#19101D', border:'1px solid rgba(217,35,69,0.25)', borderRadius:12, color:'#F8F3F5'}} itemStyle={{color:'#F8F3F5'}} labelStyle={{color:'#F8F3F5'}} />
               </PieChart>
             </ResponsiveContainer>
           </div>
